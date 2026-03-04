@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard | Apna-DR</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+/* ===== GLOBAL ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+    background:#1f3c4d;
+    color:white;
+    padding:18px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:600;
+}
+
+.logout{
+    background:#1aa3a3;
+    color:white;
+    padding:8px 18px;
+    border-radius:6px;
+    text-decoration:none;
+}
+
+/* ===== DASHBOARD ===== */
+.dashboard{
+    padding:50px 8%;
+}
+
+.dashboard h1{
+    color:#1f3c4d;
+    margin-bottom:30px;
+}
+
+/* ===== CARD ===== */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+.card h2{
+    font-size:42px;
+    color:#1aa3a3;
+}
+
+/* ===== CHART ===== */
+.chart-container{
+    background:white;
+    margin-top:30px;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+.chart-container h2{
+    margin-bottom:20px;
+    color:#1f3c4d;
+}
+
+/* ===== USERS TABLE ===== */
+.users-section{
+    margin-top:40px;
+}
+
+.table-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.table-header h2{
+    color:#1f3c4d;
+}
+
+#searchInput{
+    padding:10px 15px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    width:260px;
+}
+
+.table-container{
+    background:white;
+    border-radius:12px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+    overflow:hidden;
+}
+
+.users-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.users-table thead{
+    background:#1f3c4d;
+    color:white;
+}
+
+.users-table th{
+    padding:18px;
+    text-align:left;
+}
+
+.users-table td{
+    padding:16px 18px;
+    border-bottom:1px solid #eee;
+}
+
+.users-table tbody tr:nth-child(even){
+    background:#f8fafc;
+}
+
+.users-table tbody tr:hover{
+    background:#eef6ff;
+}
+
+/* STATUS */
+.status{
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:13px;
+    background:#e8f8f2;
+    color:#27ae60;
+}
+
+/* DELETE BUTTON */
+.delete-btn{
+    background:#e74c3c;
+    color:white;
+    padding:6px 14px;
+    border-radius:6px;
+    text-decoration:none;
+}
+
+.delete-btn:hover{
+    background:#c0392b;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<div class="navbar">
+    <div class="logo">Apna-DR Admin Panel</div>
+    <div>
+        Welcome Admin |
+        <a href="/logout" class="logout">Logout</a>
+    </div>
+</div>
+
+<!-- ===== DASHBOARD ===== -->
+<div class="dashboard">
+
+<h1>Admin Dashboard</h1>
+
+<!-- TOTAL USERS -->
+<div class="cards">
+    <div class="card">
+        <h2>{{ total_users }}</h2>
+        <p>Total Registered Users</p>
+    </div>
+</div>
+
+
+
+<!-- ===== MESSAGE CARD ===== -->
+<style>
+
+.message-card{
+    background:white;
+    border-radius:14px;
+    padding:28px 30px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:25px;
+    transition:0.3s ease;
+}
+
+.message-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.12);
+}
+
+.message-info h3{
+    margin:0;
+    font-size:20px;
+    color:#1f3c4d;
+}
+
+.message-count{
+    font-size:42px;
+    font-weight:600;
+    color:#1aa3a3;
+    margin-top:5px;
+}
+
+.view-messages-btn{
+    background:#1f3c4d;
+    color:white;
+    padding:12px 22px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.view-messages-btn:hover{
+    background:#16313f;
+}
+
+</style>
+
+<div class="message-card">
+
+    <div class="message-info">
+        <h3>New Messages Received</h3>
+        <div class="message-count">
+            {{ pending_messages }}
+        </div>
+    </div>
+
+    <a href="{{ url_for('admin_messages') }}" class="view-messages-btn">
+        View Messages
+    </a>
+
+</div>
+
+
+
+
+
+<!-- ===== ANALYTICS CHART ===== -->
+<div class="chart-container">
+    <h2>User Analytics</h2>
+    <canvas id="userChart"></canvas>
+</div>
+
+<!-- ===== USERS TABLE ===== -->
+<div class="users-section">
+
+<div class="table-header">
+    <h2>Registered Users</h2>
+
+    <input type="text"
+           id="searchInput"
+           placeholder="Search users..."
+           onkeyup="searchUsers()">
+</div>
+
+<div class="table-container">
+
+<table class="users-table" id="usersTable">
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Username</th>
+<th>Email</th>
+<th>Contact</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+{% for user in users %}
+<tr>
+<td>{{ user[0] }}</td>
+<td>{{ user[1] }}</td>
+<td>{{ user[2] }}</td>
+<td>{{ user[3] }}</td>
+
+<td><span class="status">Active</span></td>
+
+<td>
+<a href="/delete_user/{{ user[0] }}"
+class="delete-btn"
+onclick="return confirm('Delete this user?')">
+Delete
+</a>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+
+</table>
+
+</div>
+</div>
+
+</div>
+
+<!-- ===== SEARCH FUNCTION ===== -->
+<script>
+function searchUsers(){
+let input=document.getElementById("searchInput");
+let filter=input.value.toLowerCase();
+let table=document.getElementById("usersTable");
+let tr=table.getElementsByTagName("tr");
+
+for(let i=1;i<tr.length;i++){
+let txt=tr[i].textContent.toLowerCase();
+tr[i].style.display = txt.includes(filter) ? "" : "none";
+}
+}
+</script>
+
+<!-- ===== AUTO CURRENT MONTH CHART ===== -->
+<script>
+
+const months=[
+"Jan","Feb","Mar","Apr","May","Jun",
+"Jul","Aug","Sep","Oct","Nov","Dec"
+];
+
+const currentMonth=new Date().getMonth();
+
+const visibleMonths=months.slice(0,currentMonth+1);
+
+let userGrowth=[];
+for(let i=0;i<=currentMonth;i++){
+userGrowth.push(Math.floor((i+1)*({{ total_users }}/(currentMonth+1))));
+}
+
+const ctx=document.getElementById('userChart');
+
+new Chart(ctx,{
+type:'bar',
+data:{
+labels:visibleMonths,
+datasets:[{
+label:'Registered Users Growth',
+data:userGrowth,
+borderWidth:1,
+borderRadius:6
+}]
+},
+options:{
+responsive:true,
+scales:{
+y:{beginAtZero:true}
+}
+}
+});
+
+</script>
+
+</body>
+</html>

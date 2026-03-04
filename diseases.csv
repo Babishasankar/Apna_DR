@@ -1,0 +1,11 @@
+disease,symptoms,about,care
+Flu,"fever,headache,cough,body pain,fatigue","Viral respiratory infection","Rest and drink fluids"
+Common Cold,"cough,sneezing,runny nose,mild fever","Mild viral infection","Warm fluids and rest"
+Food Poisoning,"vomiting,diarrhea,stomach pain,nausea","Contaminated food infection","ORS and hydration"
+Migraine,"headache,nausea,sensitivity to light","Neurological headache disorder","Rest in dark room"
+Dengue,"high fever,body pain,headache,rash","Mosquito-borne viral disease","Hydration and doctor consultation"
+Malaria,"fever,chills,sweating,headache","Parasitic mosquito disease","Medical treatment required"
+Typhoid,"fever,weakness,stomach pain,loss of appetite","Bacterial infection","Antibiotics prescribed by doctor"
+Diabetes,"fatigue,frequent urination,increased thirst","Blood sugar disorder","Lifestyle control and medication"
+Asthma,"shortness of breath,wheezing,cough","Airway inflammation","Use inhaler and avoid triggers"
+COVID-19,"fever,cough,loss of smell,fatigue","Coronavirus infection","Isolation and medical monitoring"

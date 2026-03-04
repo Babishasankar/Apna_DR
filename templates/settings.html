@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Settings | Apna-DR</title>
+
+<style>
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:#f4f7fb;
+    margin:0;
+}
+
+.container{
+    width:420px;
+    margin:60px auto;
+    background:white;
+    padding:35px;
+    border-radius:12px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+}
+
+h2{
+    color:#1f3c4d;
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:15px;
+}
+
+button{
+    width:100%;
+    margin-top:18px;
+    padding:12px;
+    border:none;
+    background:#1aa3a3;
+    color:white;
+    font-size:16px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#148080;
+}
+
+.message{
+    margin-top:15px;
+    text-align:center;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>⚙ Account Settings</h2>
+
+<form method="POST">
+
+<input type="password" name="current_password" placeholder="Current Password" required>
+
+<input type="password" name="new_password" placeholder="New Password" required>
+
+<input type="password" name="confirm_password" placeholder="Confirm New Password" required>
+
+<button type="submit">Update Password</button>
+
+</form>
+
+{% if message %}
+<div class="message">{{ message }}</div>
+{% endif %}
+
+</div>
+
+</body>
+</html>

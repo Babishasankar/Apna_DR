@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skin Disease Detection | Apna-DR</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== GLOBAL ===== */
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#eef6ff,#f8fbff);
+}
+
+/* ===== NAVBAR TITLE ===== */
+.header{
+    text-align:center;
+    padding:30px 20px;
+}
+
+.header h1{
+    color:#1f3c4d;
+    margin-bottom:5px;
+}
+
+.header p{
+    color:#666;
+}
+
+/* ===== MAIN CARD ===== */
+.container{
+    max-width:600px;
+    margin:30px auto;
+    background:white;
+    padding:40px;
+    border-radius:18px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+    text-align:center;
+}
+
+/* ===== UPLOAD AREA ===== */
+.upload-box{
+    border:2px dashed #1aa3a3;
+    border-radius:12px;
+    padding:40px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.upload-box:hover{
+    background:#f4fbfb;
+}
+
+.upload-box input{
+    display:none;
+}
+
+.upload-text{
+    color:#1aa3a3;
+    font-weight:600;
+}
+
+/* IMAGE PREVIEW */
+.preview{
+    margin-top:20px;
+}
+
+.preview img{
+    max-width:220px;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* BUTTON */
+button{
+    margin-top:25px;
+    padding:14px 30px;
+    border:none;
+    border-radius:8px;
+    background:#1aa3a3;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#148080;
+    transform:translateY(-2px);
+}
+
+/* INFO TEXT */
+.info{
+    margin-top:20px;
+    font-size:14px;
+    color:#777;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <h1>🧴 AI Skin Disease Detection</h1>
+    <p>Upload a clear skin image to analyze possible dermatological conditions</p>
+</div>
+
+<!-- MAIN CARD -->
+<div class="container">
+
+<form action="/predict_skin" method="POST" enctype="multipart/form-data">
+
+<label class="upload-box">
+
+    <div class="upload-text">
+        📤 Click or Drop Image Here
+        <br><br>
+        <small>Supported: JPG, PNG</small>
+    </div>
+
+    <input type="file" name="image" id="fileInput" accept="image/*" required>
+
+</label>
+
+<!-- Preview -->
+<div class="preview" id="preview"></div>
+
+<button type="submit">🔍 Analyze Skin Condition</button>
+
+</form>
+
+<div class="info">
+AI analysis provides preliminary guidance only. Always consult a certified doctor.
+</div>
+
+</div>
+
+<script>
+
+/* ===== IMAGE PREVIEW ===== */
+const fileInput = document.getElementById("fileInput");
+const preview = document.getElementById("preview");
+
+fileInput.addEventListener("change", function(){
+    preview.innerHTML = "";
+
+    const file = this.files[0];
+    if(file){
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(file);
+        preview.appendChild(img);
+    }
+});
+
+</script>
+
+</body>
+</html>

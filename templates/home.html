@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Apna-DR | AI Healthcare Assistant</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 60px;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter: blur(8px);
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+    z-index:1000;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:bold;
+    color:#1f3c4d;
+}
+.logo span{ color:#1aa3a3; }
+
+.nav-links a{
+    text-decoration:none;
+    margin-left:25px;
+    color:#333;
+    font-weight:600;
+}
+.nav-links a:hover{ color:#1aa3a3; }
+
+.btn{
+    padding:8px 18px;
+    border-radius:6px;
+    background:#1f3c4d;
+    color:white !important;
+}
+
+/* ===== HERO ===== */
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.45)),
+    url("{{ url_for('static', filename='images/image.png') }}")
+    center/cover no-repeat;
+
+    display:flex;
+    align-items:center;
+    padding-left:80px;
+    color:white;
+}
+
+.hero h1{ font-size:58px; margin-bottom:20px; }
+.hero p{ font-size:20px; margin-bottom:30px; }
+
+.hero-buttons a{
+    text-decoration:none;
+    padding:14px 30px;
+    border-radius:8px;
+    font-weight:bold;
+    margin-right:15px;
+}
+
+.primary{background:#1aa3a3;color:white;}
+.secondary{border:2px solid white;color:white;}
+
+/* ===== ABOUT ===== */
+.about{
+    padding:100px 10%;
+    background:linear-gradient(135deg,#f6fbff,#eaf4ff);
+}
+
+.about-container{
+    display:flex;
+    gap:70px;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.about-img,.about-text{
+    flex:1;
+    opacity:0;
+    transition:1s;
+}
+
+.about-img{ transform:translateX(-60px); }
+.about-text{ transform:translateX(60px); }
+
+.about-img img{
+    width:100%;
+    max-width:450px;
+    border-radius:18px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.12);
+}
+
+.about-text{
+    background:rgba(255,255,255,0.7);
+    padding:40px;
+    border-radius:18px;
+}
+
+.small-title{
+    color:#1e88e5;
+    font-size:14px;
+    text-transform:uppercase;
+}
+
+.feature-list{list-style:none;margin-top:20px;}
+.feature-list li{
+    padding-left:28px;
+    margin-bottom:12px;
+    position:relative;
+}
+.feature-list li::before{
+    content:"✔";
+    position:absolute;
+    left:0;
+    color:#1e88e5;
+}
+
+.about.show .about-img,
+.about.show .about-text{
+    opacity:1;
+    transform:translateX(0);
+}
+
+/* ===== OFFER SECTION ===== */
+.offer-section{
+    padding:100px 10%;
+    text-align:center;
+    background:#f5f6f7;
+}
+
+.offer-title{
+    font-size:46px;
+    color:#2d6cdf;
+    margin:20px 0;
+}
+
+.offer-desc{
+    max-width:800px;
+    margin:auto;
+    color:#555;
+    margin-bottom:60px;
+}
+
+.offer-cards{
+    display:flex;
+    gap:40px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.offer-card{
+    background:white;
+    padding:50px 35px;
+    border-radius:15px;
+    width:450px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    transition:.3s;
+}
+
+.offer-card:hover{ transform:translateY(-10px); }
+
+.offer-icon{
+    width:90px;height:90px;
+    background:#dce9ee;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:40px;
+    margin:0 auto 25px;
+}
+
+/* ===== CONTACT ===== */
+.contact{
+    background:#3f3f3f;
+    color:white;
+    padding:100px 10%;
+}
+
+.contact-container{
+    display:flex;
+    gap:60px;
+    flex-wrap:wrap;
+}
+
+.contact-left{flex:1;}
+.contact-left h2{color:#2d6cdf;font-size:42px;margin-bottom:20px;}
+
+.contact-info{
+    display:flex;
+    align-items:center;
+    margin-top:20px;
+}
+
+.contact-icon{
+    width:55px;height:55px;
+    background:white;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-right:15px;
+    color:#2d6cdf;
+}
+
+/* FORM */
+.contact-form{
+    flex:1;
+    background:white;
+    padding:40px;
+    border-radius:10px;
+}
+
+.contact-form h3{color:#2d6cdf;margin-bottom:20px;}
+
+.contact-form input,
+.contact-form textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:18px;
+    border:none;
+    border-bottom:1px solid #ccc;
+}
+
+.contact-form button{
+    width:100%;
+    padding:14px;
+    background:#1aa3a3;
+    border:none;
+    color:white;
+    border-radius:6px;
+    font-size:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<style>
+
+/* NAVBAR */
+.navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 70px;
+    background:rgba(255,255,255,0.8);
+    backdrop-filter:blur(12px);
+    box-shadow:0 4px 20px rgba(0,0,0,0.06);
+    z-index:1000;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:700;
+    color:#1f3c4d;
+}
+
+.logo span{
+    color:#1aa3a3;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#333;
+    font-weight:600;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#1aa3a3;
+}
+
+/* ===== DROPDOWN ===== */
+.dropdown{
+    position:relative;
+}
+
+.dropdown-content{
+    position:absolute;
+    top:40px;
+    background:white;
+    min-width:240px;
+    border-radius:10px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.12);
+    display:none;
+}
+
+.dropdown:hover .dropdown-content{
+    display:block;
+}
+
+.dropdown-content a{
+    display:block;
+    padding:14px 18px;
+    color:#333;
+}
+
+.dropdown-content a:hover{
+    background:#f4f9fb;
+    color:#1aa3a3;
+}
+
+/* ===== PROFILE ===== */
+.profile{
+    position:relative;
+    cursor:pointer;
+}
+
+.profile-btn{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-weight:600;
+    color:#1f3c4d;
+}
+
+.avatar{
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:#1aa3a3;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+
+.profile-menu{
+    position:absolute;
+    right:0;
+    top:45px;
+    background:white;
+    width:220px;
+    border-radius:10px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.12);
+    display:none;
+}
+
+.profile:hover .profile-menu{
+    display:block;
+}
+
+.profile-menu a{
+    display:block;
+    padding:14px 18px;
+    text-decoration:none;
+    color:#333;
+}
+
+.profile-menu a:hover{
+    background:#f4f9fb;
+    color:#1aa3a3;
+}
+
+.logout{
+    color:#e74c3c !important;
+}
+
+/* LOGIN BUTTON */
+.btn{
+    padding:8px 18px;
+    border-radius:8px;
+    background:#1f3c4d;
+    color:white !important;
+}
+
+.btn:hover{
+    background:#16313f;
+}
+
+</style>
+
+
+<div class="navbar">
+
+    <!-- LOGO -->
+    <div class="logo">
+        Apna<span>-DR</span>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">Home</a>
+
+        <!-- CONSULT DROPDOWN -->
+        <div class="dropdown">
+            <a>Consult AI Doctor ▾</a>
+
+            <div class="dropdown-content">
+                <a href="/disease">🧠 Disease Prediction</a>
+                <a href="/skin">🧴 Skin Disease Detection</a>
+                <a href="/bmi">⚖ BMI Calculator</a>                <!-- <a href="/diabetes">🩸 Diabetes Prediction</a> -->
+            </div>
+        </div>
+
+        <!-- ===== LOGIN / PROFILE SWITCH ===== -->
+        {% if session.get('user') %}
+
+        <!-- PROFILE -->
+        <div class="profile">
+            <div class="profile-btn">
+                <div class="avatar">
+                    {{ session['user'][0]|upper }}
+                </div>
+                {{ session['user'] }} ▾
+            </div>
+
+            <div class="profile-menu">
+                <a href="/profile">👤 My Profile</a>
+                <a href="/history">📊 Prediction History</a>
+                <!-- <a href="/settings">⚙ Settings</a> -->
+                <a href="/logout" class="logout">🚪 Logout</a>
+            </div>
+        </div>
+
+        {% else %}
+
+        <!-- LOGIN BUTTON (VISIBLE AFTER LOGOUT) -->
+        <a href="/login" class="btn">Login</a>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<div style="height:90px;"></div>
+<!-- ================= END NAVBAR ================= -->
+
+<!-- HERO -->
+<section class="hero">
+<div>
+<h1>Your AI Healthcare Assistant</h1>
+<p>Predict diseases and receive instant AI health guidance anytime.</p>
+<div class="hero-buttons">
+<a href="{{ url_for('index') }}" class="primary">Start Chatbot</a>
+<a href="/login" class="secondary">Login</a>
+</div>
+</div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about">
+    <div class="about-container">
+
+        <div class="about-img">
+            <img src="{{ url_for('static', filename='images/about.png') }}">
+        </div>
+
+        <div class="about-text">
+            <p class="small-title">About Us</p>
+
+            <h2>Smart Healthcare <br>Without the Worry</h2>
+
+            <p class="about-desc">
+                Apna Dr is an AI-driven healthcare assistant that helps users predict diseases,
+                check medicine safety, and monitor health risks instantly.
+                Delivering smart healthcare guidance in seconds.
+            </p>
+
+            <ul class="feature-list">
+                <li>AI-based symptom analysis and disease prediction</li>
+                <li>Heart disease risk prediction</li>
+                <li>Diabetes risk assessment</li>
+                <li>BMI health evaluation</li>
+                <li>Medicine safety & drug interaction checker</li>
+                <li>Quick health guidance</li>
+                <li>Secure patient history tracking</li>
+                <li>User-friendly interface</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- WHAT WE OFFER -->
+<section class="offer-section">
+<h2 class="offer-title">Healthcare With Confidence.</h2>
+
+<p class="offer-desc">
+Smart and accessible healthcare powered by Artificial Intelligence.
+</p>
+
+<div class="offer-cards">
+
+<div class="offer-card">
+<div class="offer-icon">🤖</div>
+<h3>AI Disease Prediction</h3>
+<p>Analyze symptoms and receive instant disease predictions.</p>
+</div>
+
+<div class="offer-card">
+<div class="offer-icon">💊</div>
+<h3>Medicine Safety Checker</h3>
+<p>Detect drug interactions and medicine risks instantly.</p>
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+<div class="contact-container">
+
+    <!-- LEFT SIDE -->
+    <div class="contact-left">
+        <h2>Contact Us</h2>
+        <p>Send us your queries and our team will assist you.</p>
+
+        <div class="contact-info">
+            <div class="contact-icon">📞</div>
+            <div>+91 98765 43210</div>
+        </div>
+
+        <div class="contact-info">
+            <div class="contact-icon">✉️</div>
+            <div>support@apnadr.com</div>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE FORM -->
+    <div class="contact-form">
+        <h3>Send Message</h3>
+
+        <!-- FORM START -->
+        <form method="POST" action="{{ url_for('contact') }}">
+
+            <input type="text"
+                   name="name"
+                   placeholder="Full Name"
+                   required>
+
+            <input type="email"
+                   name="email"
+                   placeholder="Email Address"
+                   required>
+
+            <textarea name="message"
+                      placeholder="Type your message..."
+                      required></textarea>
+
+            <button type="submit">Send Message</button>
+
+        </form>
+        <!-- FORM END -->
+
+    </div>
+
+</div>
+</section>
+
+<script>
+const aboutSection=document.querySelector(".about");
+window.addEventListener("scroll",()=>{
+if(aboutSection.getBoundingClientRect().top<window.innerHeight-120){
+aboutSection.classList.add("show");
+}
+});
+</script>
+
+</body>
+</html>

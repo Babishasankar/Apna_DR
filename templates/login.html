@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Healthcare Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">🏥 HealthCare AI</div>
+<h2 class="title">User Login</h2>
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="flash-box">
+      {% for message in messages %}
+        <p>{{ message }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<form method="POST">
+
+<div class="input-group">
+<input type="email" name="email" placeholder="Email Address" required>
+</div>
+
+<div class="input-group">
+<input type="password" id="loginpass" name="password" placeholder="Password" required>
+<span class="toggle" onclick="toggle('loginpass')">👁️</span>
+</div>
+
+<button class="btn">Login</button>
+
+</form>
+
+<div class="link">
+New user? <a href="/register">Create Account</a>
+</div>
+
+</div>
+
+<script>
+function toggle(id){
+    let field = document.getElementById(id);
+    field.type = field.type === "password" ? "text" : "password";
+}
+</script>
+
+
+
+
+</body>
+</html>

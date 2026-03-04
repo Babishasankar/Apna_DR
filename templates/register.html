@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Healthcare Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">🏥 HealthCare AI</div>
+<h2 class="title">Create Account</h2>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="flash-box">
+      {% for message in messages %}
+        <p>{{ message }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<form method="POST">
+
+<div class="input-group">
+<input type="text" name="username" placeholder="Username" required>
+</div>
+
+<div class="input-group">
+<input type="text" name="phone" placeholder="Phone Number" maxlength="10" required>
+</div>
+
+<div class="input-group">
+<input type="email" name="email" placeholder="Email Address" required>
+</div>
+
+<div class="input-group">
+<input type="password" id="password" name="password" placeholder="Password" required>
+<span class="toggle" onclick="toggle('password')">👁️</span>
+</div>
+
+<div class="input-group">
+<input type="password" id="confirm" name="confirm" placeholder="Confirm Password" required>
+<span class="toggle" onclick="toggle('confirm')">👁️</span>
+</div>
+
+<button class="btn">Register</button>
+
+</form>
+
+<div class="link">
+Already have account? <a href="/login">Login</a>
+</div>
+
+</div>
+
+<script>
+function toggle(id){
+    let field = document.getElementById(id);
+    field.type = field.type === "password" ? "text" : "password";
+}
+</script>
+
+
+
+
+</body>
+</html>

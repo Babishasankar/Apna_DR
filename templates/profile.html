@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Profile | Apna-DR</title>
+
+<style>
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:#f4f7fb;
+    margin:0;
+}
+
+/* MAIN CONTAINER */
+.container{
+    width:85%;
+    margin:40px auto;
+}
+
+/* PROFILE HEADER */
+.profile-card{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+/* AVATAR */
+.avatar{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:#1aa3a3;
+    color:white;
+    font-size:28px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+
+.user-info h2{
+    margin:0;
+    color:#1f3c4d;
+}
+
+.user-info p{
+    margin:4px 0;
+    color:#666;
+}
+
+/* DASHBOARD CARDS */
+.cards{
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.07);
+}
+
+.card h3{
+    margin:0;
+    color:#1f3c4d;
+}
+
+.stat{
+    font-size:28px;
+    margin-top:10px;
+    color:#1aa3a3;
+    font-weight:bold;
+}
+
+/* QUICK ACTIONS */
+.actions{
+    margin-top:35px;
+}
+
+.actions a{
+    text-decoration:none;
+    padding:12px 20px;
+    background:#1aa3a3;
+    color:white;
+    border-radius:8px;
+    margin-right:10px;
+    display:inline-block;
+    transition:.3s;
+}
+
+.actions a:hover{
+    background:#148080;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PROFILE INFO -->
+<div class="profile-card">
+
+<div class="avatar">
+{{ user[0][0]|upper }}
+</div>
+
+<div class="user-info">
+<h2>{{ user[0] }}</h2>
+<p>📧 {{ user[1] }}</p>
+<p>📱 {{ user[2] }}</p>
+</div>
+
+</div>
+
+<!-- HEALTH DASHBOARD -->
+<div class="cards">
+
+<div class="card">
+<h3>Total Predictions</h3>
+<div class="stat">{{ total_predictions }}</div>
+</div>
+
+<div class="card">
+<h3>Last Prediction</h3>
+<div class="stat">
+{% if last_prediction %}
+{{ last_prediction[0] }}
+{% else %}
+No data
+{% endif %}
+</div>
+</div>
+
+<div class="card">
+<h3>Last Confidence</h3>
+<div class="stat">
+{% if last_prediction %}
+{{ last_prediction[1] }}%
+{% else %}
+0%
+{% endif %}
+</div>
+</div>
+
+</div>
+
+<!-- QUICK ACTION BUTTONS -->
+<div class="actions">
+<a href="/disease">🧠 Predict Disease</a>
+<a href="/bmi">⚖ BMI Check</a>
+<a href="/skin">Predict Skin Disease</a>
+</div>
+
+</div>
+
+</body>
+</html>

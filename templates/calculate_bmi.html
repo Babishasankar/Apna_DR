@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BMI Calculator | Apna-DR</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#eef6ff,#f7fbff);
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    padding:40px 20px;
+}
+
+.header h1{
+    color:#1f3c4d;
+    margin-bottom:10px;
+}
+
+.header p{
+    color:#666;
+}
+
+/* MAIN CARD */
+.container{
+    width:420px;
+    margin:auto;
+    background:white;
+    padding:40px;
+    border-radius:16px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.1);
+}
+
+/* INPUT */
+.input-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    font-size:14px;
+    margin-bottom:6px;
+    color:#444;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:14px;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:14px;
+    background:#1aa3a3;
+    border:none;
+    color:white;
+    font-size:16px;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#148080;
+}
+
+/* RESULT BOX */
+.result{
+    margin-top:25px;
+    padding:20px;
+    border-radius:10px;
+    background:#f3f9fb;
+    text-align:center;
+}
+
+.result h3{
+    margin:0;
+    color:#1f3c4d;
+}
+
+.result p{
+    margin:6px 0;
+    font-size:16px;
+}
+
+/* BMI STATUS COLORS */
+
+.normal{
+    color:#2ecc71;
+}
+
+.under{
+    color:#f1c40f;
+}
+
+.over{
+    color:#e67e22;
+}
+
+.obese{
+    color:#e74c3c;
+}
+
+/* INFO TEXT */
+
+.note{
+    margin-top:20px;
+    font-size:13px;
+    color:#777;
+    text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h1>⚖ BMI Health Checker</h1>
+<p>Calculate your Body Mass Index and understand your health status</p>
+</div>
+
+<div class="container">
+
+<form action="/calculate_bmi" method="POST">
+
+<div class="input-group">
+<label>Height (cm)</label>
+<input type="number" name="height" required>
+</div>
+
+<div class="input-group">
+<label>Weight (kg)</label>
+<input type="number" name="weight" required>
+</div>
+
+<button type="submit">Calculate BMI</button>
+
+</form>
+
+{% if bmi %}
+
+<div class="result">
+
+<h3>Your BMI Result</h3>
+
+<p><strong>BMI:</strong> {{ bmi }}</p>
+
+<p>
+<strong>Status:</strong>
+
+<span class="
+{% if category == 'Normal Weight' %}normal
+{% elif category == 'Underweight' %}under
+{% elif category == 'Overweight' %}over
+{% else %}obese
+{% endif %}
+">
+
+{{ category }}
+
+</span>
+
+</p>
+
+</div>
+
+{% endif %}
+
+<div class="note">
+This tool provides general health guidance. Consult a healthcare professional for medical advice.
+</div>
+
+</div>
+
+</body>
+</html>

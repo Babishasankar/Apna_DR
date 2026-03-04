@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Prediction History</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f4f7fb;
+}
+
+.container{
+    width:80%;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+}
+
+h2{
+    color:#1f3c4d;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th,td{
+    padding:14px;
+    text-align:left;
+}
+
+th{
+    background:#1f3c4d;
+    color:white;
+}
+
+tr:nth-child(even){
+    background:#f2f6fa;
+}
+
+.badge{
+    background:#1aa3a3;
+    color:white;
+    padding:5px 10px;
+    border-radius:6px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>📊 Prediction History</h2>
+
+<table>
+
+<tr>
+<th>Disease</th>
+<th>Confidence</th>
+<th>Date</th>
+</tr>
+
+{% for r in records %}
+<tr>
+<td>{{ r[0] }}</td>
+<td><span class="badge">{{ r[1] }}%</span></td>
+<td>{{ r[2] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

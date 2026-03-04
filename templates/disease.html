@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Disease Prediction | Apna-DR</title>
+
+<style>
+
+/* ===== BODY ===== */
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f7fb;
+}
+
+/* HEADER */
+.header{
+    background:#1f3c4d;
+    color:white;
+    padding:18px 40px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+/* MAIN CARD */
+.container{
+    max-width:1000px;
+    margin:40px auto;
+    background:white;
+    padding:35px;
+    border-radius:12px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+}
+
+h2{
+    color:#1f3c4d;
+}
+
+p{
+    color:#666;
+}
+
+/* SEARCH BOX */
+.search-box{
+    width:100%;
+    padding:14px;
+    margin:20px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:16px;
+}
+
+/* SYMPTOM GRID */
+.symptom-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:12px;
+    max-height:400px;
+    overflow-y:auto;
+    padding-right:5px;
+}
+
+/* SYMPTOM CARD */
+.symptom{
+    background:#f8fafc;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #e5e7eb;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.symptom:hover{
+    background:#eef6ff;
+}
+
+.symptom input{
+    margin-right:8px;
+}
+
+/* BUTTON */
+.predict-btn{
+    margin-top:25px;
+    padding:14px 28px;
+    background:#1aa3a3;
+    border:none;
+    color:white;
+    font-size:16px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.predict-btn:hover{
+    background:#148080;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    Apna-DR AI Healthcare Assistant
+</div>
+
+<div class="container">
+
+<h2>Disease Prediction</h2>
+
+<p>
+Select your symptoms or search quickly.  
+Our AI model will analyze and predict possible disease risks.
+</p>
+
+<form method="POST" action="/predict_disease">
+
+<!-- SEARCH BAR -->
+<input type="text"
+       id="symptomSearch"
+       placeholder="🔍 Search symptoms..."
+       class="search-box">
+
+<!-- SYMPTOMS -->
+<div class="symptom-grid">
+
+{% for symptom in symptoms %}
+<label class="symptom symptom-item">
+<input type="checkbox" name="symptoms" value="{{ symptom }}">
+<span class="symptom-name">
+{{ symptom.replace("_"," ").capitalize() }}
+</span>
+</label>
+{% endfor %}
+
+</div>
+
+<button type="submit" class="predict-btn">
+Predict Disease
+</button>
+
+</form>
+
+</div>
+
+<!-- ===== SEARCH SCRIPT ===== -->
+<script>
+
+const searchInput = document.getElementById("symptomSearch");
+const symptoms = document.querySelectorAll(".symptom-item");
+
+searchInput.addEventListener("keyup", function(){
+
+    let filter = this.value.toLowerCase();
+
+    symptoms.forEach(symptom => {
+
+        let text = symptom.innerText.toLowerCase();
+
+        if(text.includes(filter)){
+            symptom.style.display = "block";
+        } else {
+            symptom.style.display = "none";
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

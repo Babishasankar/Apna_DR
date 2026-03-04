@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Prediction Result | Apna-DR</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f7fb;
+}
+
+/* HEADER */
+.header{
+    background:#1f3c4d;
+    color:white;
+    padding:18px 40px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+/* MAIN CARD */
+.container{
+    max-width:800px;
+    margin:50px auto;
+    background:white;
+    padding:40px;
+    border-radius:12px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    text-align:center;
+}
+
+/* RESULT CARD */
+.result-card{
+    background:#e8f8f2;
+    padding:30px;
+    border-radius:10px;
+    margin-top:20px;
+}
+
+.disease{
+    font-size:32px;
+    color:#1f3c4d;
+    margin:10px 0;
+}
+
+.confidence{
+    font-size:18px;
+    color:#1aa3a3;
+    font-weight:bold;
+}
+
+/* STATUS COLORS */
+.low{ background:#e8f8f2; }
+.medium{ background:#fff4e5; }
+.high{ background:#ffe5e5; }
+
+/* ADVICE BOX */
+.advice{
+    margin-top:25px;
+    text-align:left;
+    background:#f8fafc;
+    padding:20px;
+    border-radius:8px;
+}
+
+.advice h3{
+    margin-top:0;
+    color:#1f3c4d;
+}
+
+/* BUTTON */
+.btn{
+    margin-top:30px;
+    padding:12px 25px;
+    background:#1aa3a3;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    display:inline-block;
+}
+
+.btn:hover{
+    background:#148080;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    Apna-DR AI Healthcare Assistant
+</div>
+
+<div class="container">
+
+<h2>AI Disease Prediction Report</h2>
+
+<div id="resultBox" class="result-card">
+
+<p>Predicted Disease</p>
+
+<div class="disease">
+    {{ disease }}
+</div>
+
+<div class="confidence">
+    AI Confidence: {{ confidence }}%
+</div>
+
+</div>
+
+<div class="advice">
+<h3>Medical Guidance</h3>
+
+<ul>
+<li>This prediction is AI-assisted and not a medical diagnosis.</li>
+<li>If symptoms persist, consult a certified doctor.</li>
+<li>Maintain hydration and proper rest.</li>
+<li>Avoid self-medication without consultation.</li>
+</ul>
+
+</div>
+
+<a href="/disease" class="btn">Check Another Prediction</a>
+
+</div>
+
+<!-- ===== Risk Color Script ===== -->
+<script>
+
+let confidence = {{ confidence }};
+
+const box = document.getElementById("resultBox");
+
+if(confidence > 80){
+    box.classList.add("high");
+}
+else if(confidence > 50){
+    box.classList.add("medium");
+}
+else{
+    box.classList.add("low");
+}
+
+</script>
+
+</body>
+</html>

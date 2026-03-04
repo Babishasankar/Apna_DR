@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Skin Analysis Result</title>
+
+<style>
+
+body{
+    font-family:Poppins, sans-serif;
+    background:#f4f8fc;
+    text-align:center;
+}
+
+.card{
+    background:white;
+    width:500px;
+    margin:60px auto;
+    padding:35px;
+    border-radius:16px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.1);
+}
+
+img{
+    width:220px;
+    border-radius:12px;
+    margin-bottom:20px;
+}
+
+.result{
+    font-size:22px;
+    color:#1f3c4d;
+    font-weight:600;
+}
+
+.confidence{
+    color:#1aa3a3;
+    font-size:18px;
+    margin-top:10px;
+}
+
+a{
+    display:inline-block;
+    margin-top:25px;
+    text-decoration:none;
+    background:#1aa3a3;
+    color:white;
+    padding:12px 25px;
+    border-radius:8px;
+}
+
+a:hover{
+    background:#148080;
+}
+
+.note{
+    margin-top:20px;
+    font-size:13px;
+    color:#777;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>🩺 AI Skin Analysis Report</h2>
+
+<img src="/static/uploads/{{ img }}">
+
+<div class="result">
+Diagnosis: {{ disease }}
+</div>
+
+<div class="confidence">
+Confidence Level: {{ confidence }}%
+</div>
+
+<div class="note">
+This AI result is informational only and not a medical diagnosis.
+</div>
+
+<a href="/skin">Analyze Another Image</a>
+
+</div>
+
+</body>
+</html>
